@@ -19,6 +19,13 @@ In another difference from CTA, file headers and footers are not used on the tap
 # Plan
 
 1. Before moving on to larger files it makes sense to try something very "simple": Recreate a CTA tape with one file where CTA has only been used to label the tape. The single file will be placed on tape with the methods described in test 3. CTA metadata will be placed directly into the database and a modified version of `migration/gRPC/EosImportFiles.cpp` will be used to insert the correct file into CTA. 
+   
+   This is in progress and itself consists of several steps. Here's what's done/understood:
+
+   * Making a file placeholder in EOS. The Castor migration code in CTA was repurposed to read a CSV file and make file entries in EOS which indicate that the file is on tape. The Castor migration works by reading SQL from Castor tables and writing it to temporary tables in the database, so we chose the CSV route instead. 
+   * Reading/writing actual files with MHVTL is more or less understood from test 3 above. We just need to get the ordering exactly right
+   * Putting the right info into the CTA database is the last step. By running a simple one-file archive and recall test, the CTA database format is well enough understood to fake out the CTA database. One field in the database was particularly troublesome to recreate, the checksum_blob which turns out to be a Google protobuf representation of an array of different kinds of checksums. Python code has been written to reproduce this.
+   * Next step is either to manually do all three of things together with bare SQL or to take a slight detour to make a "migration container" with the required python code and libraries and the needed binaries. 
 
 2. The next logical step is to test reading a variety of lengths of CPIO-wrapped files which fully exercise all the options of where the content ends. We'l explore whether the CASTOR code can be easily modified to write such files (requires keeping track of multiple buffers in a write session). If so, we will do that before proceeding to the next point.
 

@@ -18,13 +18,13 @@ In another difference from CTA, file headers and footers are not used on the tap
 
 4. Our next test was to recreate a CTA tape with one file where CTA has only been used to label and register the tape. (We actually overwrite the label). The single file has been written to "tape" using MHVTL and some python classes to mimic the CASTOR tape labels, etc. CTA metadata was placed into the CTA database with python SQLAlchemy methods. And files are placed into the EOS namespace with a modified version of the CASTOR to CTA migration code (`migration/gRPC/EosImportFiles.cpp`, C++ and Oracle based) which determines which files to place with a CSV file rather than a database. We've built a migration container to contain all the code necessary to do this and check it
 
-In more detail:
+   In more detail:
 
-   * Making a file placeholder in EOS. The Castor migration code in CTA was repurposed to read a CSV file and make file entries in EOS which indicate that the file is on tape. The Castor migration works by reading SQL from Castor tables and writing it to temporary tables in the database, so we chose the CSV route instead. 
-   * Reading/writing actual files with MHVTL was more or less understood from test 3 above. We just need to get the ordering and file marks exactly right
-   * By running a simple one-file archive and recall test, the CTA database format is well enough understood to fake out the CTA database. One field in the database was particularly troublesome to recreate, the checksum_blob which turns out to be a Google protobuf representation of an array of different kinds of checksums. Python code has been written to reproduce this.
+      * Making a file placeholder in EOS. The Castor migration code in CTA was repurposed to read a CSV file and make file entries in EOS which indicate that the file is on tape. The Castor migration works by reading SQL from Castor tables and writing it to temporary tables in the database, so we chose the CSV route instead. 
+      * Reading/writing actual files with MHVTL was more or less understood from test 3 above. We just need to get the ordering and file marks exactly right
+      * By running a simple one-file archive and recall test, the CTA database format is well enough understood to fake out the CTA database. One field in the database was particularly troublesome to recreate, the checksum_blob which turns out to be a Google protobuf representation of an array of different kinds of checksums. Python code has been written to reproduce this.
 
-This code will likely form the basis of our eventual Enstore to CTA migration code
+   This code will likely form the basis of our eventual Enstore to CTA migration code
 
 # Plan
 

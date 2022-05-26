@@ -26,12 +26,12 @@ In another difference from CTA, file headers and footers are not used on the tap
 
    This code will likely form the basis of our eventual Enstore to CTA migration code
 
+5. We switched to a modified version of the DESY code and built on the mechanism from test #4. In the first test, we wrote an "Enstore tape" into MHVTL with python code (no more CASTOR headers), a slightly different VOL1 label, still just one small file. We were able to read this back successfully. 
+
+6. We moved on to multiple files including files larger than the block size and quickly discovered a problem. CTA uses block positioning but Enstore does not store the block position on the tape. The CTA code was further hacked to force file-by-file (file mark skipping) positioning for Enstore labeled tapes. At that point, reading back files placed on "Enstore tapes" with MHVTL was successful.
+
 # Plan
 
-1. The next logical step is to test reading a variety of lengths of CPIO-wrapped files which fully exercise all the options of where the content ends. We'l explore whether the CASTOR code can be easily modified to write such files (requires keeping track of multiple buffers in a write session). If so, we will do that before proceeding to the next point.
+1. For the code, we will wait for the DESY patches for reading OSM/CPIO files to be accepted into the CTA code. At that point the final modifications for Enstore tape reading should be fairly easy to make. (Right now our code which reads Enstore tapes cannot read anything else.)
 
-2. A single CPIO-format file plus CERN tape style headers will be copied into the virtual tape using `dd`. CTA metadata and a placeholder EOS file will be made for the content in the CPIO file and the file will be read back successfully.
-
-3. The CASTOR code will be modified to no longer expect the CASTOR/IBM headers and footers. #2 will be repeated in this mode
-
-4. A multifile Enstore formatted "tape" will be copied into the MHVTL "tape". All metadata and placeholders will be created and all the files will be read back.
+2. Still working on details for using the logical library which is part of the IBM TS4500 

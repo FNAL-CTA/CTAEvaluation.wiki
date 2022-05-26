@@ -22,3 +22,6 @@ Extracted file size is correct
 
 adler checksum on this one is the old checksum with starting value of 0
 
+
+
+Next step may be to get tape server and changer running, then use cta-readtp command.
